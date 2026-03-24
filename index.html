@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الخطة التطويرية الشاملة — خدمات الرعاية الغذائية — مستشفى الكفيل</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --brand: #0B5E4A;
+  --brand-mid: #1D9E75;
+  --brand-light: #E1F5EE;
+  --brand-border: #9FE1CB;
+  --brand-dark: #073D30;
+  --gold: #C9A84C;
+  --gold-light: #FDF6E3;
+  --amber: #BA7517;
+  --amber-bg: #FAEEDA;
+  --red: #A32D2D;
+  --red-bg: #FCEBEB;
+  --blue: #185FA5;
+  --blue-bg: #E6F1FB;
+  --purple: #534AB7;
+  --purple-bg: #EEEDFE;
+  --gray: #5F5E5A;
+  --gray-bg: #F1EFE8;
+  --text: #1A1A18;
+  --text-secondary: #5A5955;
+  --border: #D8D6CE;
+  --bg: #FAFAF8;
+  --surface: #FFFFFF;
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.04);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Cairo', 'Tajawal', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.7;
+  direction: rtl;
+}
+
+/* ─── COVER PAGE ─── */
+.cover {
+  background: var(--brand-dark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  page-break-after: always;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(29,158,117,.18) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(201,168,76,.10) 0%, transparent 60%);
+}
+.cover-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,.03) 39px, rgba(255,255,255,.03) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,.03) 39px, rgba(255,255,255,.03) 40px);
+}
+.cover-inner { position: relative; z-index: 2; max-width: 700px; }
+.cover-logo-ring {
+  width: 90px; height: 90px;
+  border: 2px solid rgba(255,255,255,.15);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 24px;
+  background: rgba(255,255,255,.06);
+}
+.cover-logo-ring svg { width: 42px; height: 42px; fill: none; stroke: var(--brand-mid); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.cover-hospital { font-size: 13px; font-weight: 500; color: var(--brand-mid); letter-spacing: .06em; margin-bottom: 6px; }
+.cover-hospital-en { font-size: 11px; color: rgba(255,255,255,.4); margin-bottom: 32px; letter-spacing: .08em; }
+.cover-divider { width: 60px; height: 1px; background: var(--gold); margin: 0 auto 28px; }
+.cover-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(201,168,76,.15); border: 1px solid rgba(201,168,76,.3);
+  color: var(--gold); padding: 5px 16px; border-radius: 20px;
+  font-size: 11px; font-weight: 600; letter-spacing: .08em;
+  margin-bottom: 24px;
+}
+.cover-title {
+  font-size: 36px; font-weight: 900; color: #fff;
+  line-height: 1.25; margin-bottom: 8px;
+}
+.cover-subtitle { font-size: 18px; font-weight: 400; color: rgba(255,255,255,.65); margin-bottom: 28px; }
+.cover-mission {
+  font-size: 13px; color: rgba(255,255,255,.45); line-height: 1.8;
+  max-width: 560px; margin: 0 auto 36px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  padding: 20px 0;
+}
+.cover-meta { display: flex; align-items: center; justify-content: center; gap: 28px; flex-wrap: wrap; }
+.cover-meta-item { text-align: center; }
+.cover-meta-item .label { font-size: 10px; color: rgba(255,255,255,.35); letter-spacing: .06em; margin-bottom: 3px; }
+.cover-meta-item .value { font-size: 13px; color: rgba(255,255,255,.75); font-weight: 500; }
+.cover-sep { width: 1px; height: 28px; background: rgba(255,255,255,.1); }
+
+/* ─── NAV ─── */
+.nav-wrap {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+.nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 28px; gap: 16px; flex-wrap: wrap;
+}
+.nav-brand { display: flex; align-items: center; gap: 10px; padding: 12px 0; }
+.nav-brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--brand-mid); }
+.nav-brand-text { font-size: 13px; font-weight: 700; color: var(--brand); }
+.nav-tabs { display: flex; gap: 0; overflow-x: auto; }
+.nav-tab {
+  padding: 14px 16px; font-size: 12px; font-weight: 500;
+  color: var(--text-secondary); cursor: pointer; white-space: nowrap;
+  border-bottom: 2px solid transparent; transition: all .18s;
+  background: none; border-top: none; border-right: none; border-left: none;
+  font-family: inherit;
+}
+.nav-tab:hover { color: var(--brand); }
+.nav-tab.active { color: var(--brand); border-bottom-color: var(--brand-mid); font-weight: 600; }
+
+/* ─── LAYOUT ─── */
+.page-wrap { max-width: 1200px; margin: 0 auto; padding: 36px 28px 80px; }
+
+/* ─── SECTION ─── */
+.section { display: none; }
+.section.active { display: block; }
+
+/* ─── SECTION HEADER ─── */
+.sec-header {
+  background: var(--brand);
+  border-radius: var(--radius) var(--radius) 0 0;
+  padding: 24px 28px;
+  margin-bottom: 0;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+.sec-header-l { display: flex; align-items: center; gap: 14px; }
+.sec-header-icon {
+  width: 44px; height: 44px;
+  background: rgba(255,255,255,.12);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.sec-header-icon svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sec-header-title { color: #fff; font-size: 17px; font-weight: 700; }
+.sec-header-sub { color: rgba(255,255,255,.6); font-size: 11px; margin-top: 2px; }
+.sec-header-badge {
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+  color: #fff; padding: 4px 12px; border-radius: 5px;
+  font-size: 11px; font-weight: 600; letter-spacing: .04em;
+}
+
+/* ─── CARDS ─── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.card-first { border-radius: 0 0 var(--radius) var(--radius); }
+.card-body { padding: 22px 24px; }
+.card + .card { margin-top: 16px; }
+
+/* ─── INTRO BLOCK ─── */
+.intro-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+  padding: 24px 28px;
+  margin-bottom: 24px;
+}
+.intro-text {
+  font-size: 14px; line-height: 1.9; color: var(--text-secondary);
+  border-right: 3px solid var(--brand-mid);
+  padding-right: 16px;
+}
+.intro-text strong { color: var(--brand); }
+
+/* ─── GRID ─── */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+.g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+
+/* ─── KPI CARDS ─── */
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  position: relative;
+  overflow: hidden;
+}
+.kpi-card::before {
+  content: '';
+  position: absolute; top: 0; right: 0;
+  width: 4px; height: 100%;
+}
+.kpi-card.green::before { background: var(--brand-mid); }
+.kpi-card.amber::before { background: var(--gold); }
+.kpi-card.red::before { background: #E24B4A; }
+.kpi-card.blue::before { background: var(--blue); }
+.kpi-label { font-size: 11px; color: var(--text-secondary); margin-bottom: 6px; font-weight: 500; }
+.kpi-current { font-size: 11px; color: var(--text-secondary); }
+.kpi-current span { font-weight: 700; font-size: 22px; color: var(--text); }
+.kpi-targets { display: flex; gap: 8px; margin-top: 10px; }
+.kpi-t {
+  flex: 1; text-align: center;
+  background: var(--gray-bg);
+  border-radius: 6px; padding: 5px 4px;
+}
+.kpi-t .tl { font-size: 9px; color: var(--text-secondary); display: block; }
+.kpi-t .tv { font-size: 13px; font-weight: 700; color: var(--brand); }
+.kpi-t.t6 .tv { color: #27500A; }
+
+/* ─── SECTION LABEL ─── */
+.slabel {
+  font-size: 12px; font-weight: 600; color: var(--brand);
+  background: var(--brand-light);
+  border: 0.5px solid var(--brand-border);
+  padding: 5px 12px; border-radius: 5px;
+  margin: 20px 0 12px;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.slabel svg { width: 13px; height: 13px; flex-shrink: 0; }
+
+/* ─── GAP ANALYSIS TABLE ─── */
+.gap-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.gap-table thead tr { background: var(--brand); }
+.gap-table thead td { color: #fff; padding: 10px 14px; font-weight: 600; font-size: 12px; }
+.gap-table tbody tr { border-bottom: 1px solid var(--border); transition: background .12s; }
+.gap-table tbody tr:hover { background: var(--brand-light); }
+.gap-table tbody tr:nth-child(even) { background: var(--gray-bg); }
+.gap-table tbody tr:nth-child(even):hover { background: var(--brand-light); }
+.gap-table tbody td { padding: 10px 14px; color: var(--text-secondary); vertical-align: top; line-height: 1.6; }
+.gap-table tbody td:first-child { color: var(--text); font-weight: 600; }
+.gap-tag {
+  display: inline-block; font-size: 10px; font-weight: 600;
+  padding: 2px 8px; border-radius: 4px;
+}
+.tag-high { background: var(--red-bg); color: var(--red); }
+.tag-mid { background: var(--amber-bg); color: var(--amber); }
+.tag-low { background: var(--brand-light); color: var(--brand); }
+.tag-done { background: #EAF3DE; color: #27500A; }
+.tag-partial { background: var(--amber-bg); color: var(--amber); }
+.tag-pending { background: var(--red-bg); color: var(--red); }
+.tag-progress { background: var(--blue-bg); color: var(--blue); }
+
+/* ─── COMPLIANCE TABLE ─── */
+.comp-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.comp-table thead tr { background: var(--brand-dark); }
+.comp-table thead td { color: #fff; padding: 10px 14px; font-weight: 600; }
+.comp-table tbody tr { border-bottom: 1px solid var(--border); }
+.comp-table tbody tr:hover { background: #FAFAF6; }
+.comp-table tbody td { padding: 10px 14px; color: var(--text-secondary); vertical-align: top; line-height: 1.6; }
+.comp-table tbody td:first-child { font-weight: 700; color: var(--brand); font-size: 11px; white-space: nowrap; }
+
+/* ─── TIMELINE GANTT ─── */
+.gantt-wrap { overflow-x: auto; }
+.gantt { min-width: 800px; border-collapse: collapse; font-size: 11px; width: 100%; }
+.gantt thead tr { background: var(--brand); }
+.gantt thead td { color: #fff; padding: 9px 10px; font-weight: 600; text-align: center; }
+.gantt thead td:first-child { text-align: right; }
+.gantt tbody tr { border-bottom: 1px solid var(--border); }
+.gantt tbody tr:hover { background: var(--gray-bg); }
+.gantt tbody td { padding: 8px 10px; color: var(--text-secondary); }
+.gantt tbody td:first-child { color: var(--text); font-weight: 500; min-width: 220px; font-size: 12px; }
+.gantt-cell { text-align: center; }
+.gantt-dot {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--brand); margin: 0 auto;
+  display: flex; align-items: center; justify-content: center;
+}
+.gantt-dot svg { width: 13px; height: 13px; fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.gantt-line {
+  height: 8px; border-radius: 4px;
+  background: var(--brand-light); border: 1px solid var(--brand-border);
+}
+.gantt-line.filled { background: var(--brand-mid); border-color: var(--brand); }
+.gantt-resp { font-size: 10px; color: var(--text-secondary); }
+.gantt-aaci { font-size: 10px; font-weight: 600; color: var(--brand); }
+
+/* ─── PHASE CARDS ─── */
+.phase-header {
+  background: var(--brand-dark);
+  border-radius: var(--radius) var(--radius) 0 0;
+  padding: 16px 22px;
+  display: flex; align-items: center; gap: 12px;
+}
+.phase-num {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.3);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 16px; font-weight: 700; flex-shrink: 0;
+}
+.phase-title { color: #fff; font-size: 15px; font-weight: 700; }
+.phase-sub { color: rgba(255,255,255,.55); font-size: 11px; margin-top: 2px; }
+.phase-body {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+  padding: 0;
+}
+.phase-item {
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--border);
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.phase-item:last-child { border-bottom: none; }
+.phase-item-icon {
+  width: 34px; height: 34px; border-radius: 8px;
+  background: var(--brand-light); border: 1px solid var(--brand-border);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.phase-item-icon svg { width: 16px; height: 16px; fill: none; stroke: var(--brand); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.phase-item-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.phase-item-aaci { font-size: 10px; font-weight: 600; color: var(--brand); background: var(--brand-light); padding: 1px 7px; border-radius: 4px; margin-right: 6px; display: inline-block; }
+.phase-steps { list-style: none; padding: 0; margin-top: 8px; }
+.phase-steps li {
+  font-size: 12px; color: var(--text-secondary);
+  padding: 3px 0; display: flex; align-items: flex-start; gap: 7px; line-height: 1.6;
+}
+.phase-steps li::before {
+  content: '';
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--brand-mid); flex-shrink: 0; margin-top: 6px;
+}
+
+/* ─── CARE PATHWAY ─── */
+.pathway-step {
+  display: flex; gap: 16px; align-items: flex-start;
+  margin-bottom: 0;
+}
+.pathway-col { display: flex; flex-direction: column; align-items: center; width: 40px; flex-shrink: 0; }
+.pathway-ball {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--brand); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+  border: 2px solid var(--brand-dark);
+}
+.pathway-connector { width: 2px; flex: 1; min-height: 24px; background: var(--brand-border); }
+.pathway-card {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: all .18s;
+}
+.pathway-card:hover { border-color: var(--brand-border); background: var(--brand-light); }
+.pathway-card.open { border-color: var(--brand); background: var(--brand-light); }
+.pathway-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pathway-card-title { font-size: 13px; font-weight: 600; color: var(--text); }
+.pathway-card-badge { font-size: 10px; font-weight: 600; background: var(--brand); color: #fff; padding: 2px 8px; border-radius: 4px; }
+.pathway-card-sub { font-size: 11px; color: var(--text-secondary); margin-top: 3px; }
+.pathway-detail {
+  display: none;
+  border-top: 1px solid var(--border);
+  margin-top: 12px; padding-top: 12px;
+}
+.pathway-detail.open { display: block; }
+.pop-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.pop-tab-btn {
+  padding: 4px 12px; border-radius: 5px; font-size: 11px; font-weight: 500;
+  cursor: pointer; border: 1px solid var(--border); background: var(--gray-bg);
+  color: var(--text-secondary); transition: all .13s; font-family: inherit;
+}
+.pop-tab-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+.pop-content { display: none; }
+.pop-content.active { display: block; }
+
+/* ─── CHECKLIST ─── */
+.checklist { list-style: none; padding: 0; }
+.checklist li {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 12px; border-bottom: 1px solid var(--border);
+  font-size: 12px; color: var(--text-secondary);
+  cursor: pointer; transition: background .12s;
+  user-select: none;
+}
+.checklist li:last-child { border-bottom: none; }
+.checklist li:hover { background: var(--gray-bg); }
+.checklist li.checked { color: var(--text); }
+.check-box {
+  width: 18px; height: 18px; border-radius: 4px;
+  border: 1.5px solid var(--border); background: var(--surface);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: all .13s;
+}
+.checklist li.checked .check-box { background: var(--brand); border-color: var(--brand); }
+.check-icon { width: 10px; height: 10px; fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; display: none; }
+.checklist li.checked .check-icon { display: block; }
+.progress-track { height: 6px; background: var(--border); border-radius: 3px; margin-top: 12px; }
+.progress-fill { height: 100%; background: var(--brand-mid); border-radius: 3px; transition: width .3s; }
+.progress-label { font-size: 11px; color: var(--text-secondary); margin-top: 6px; display: flex; justify-content: space-between; }
+
+/* ─── PILL / BADGE ─── */
+.pill { display: inline-flex; align-items: center; font-size: 10px; font-weight: 600; padding: 2px 9px; border-radius: 20px; }
+.pill-green { background: #EAF3DE; color: #27500A; border: 0.5px solid #97C459; }
+.pill-amber { background: var(--amber-bg); color: var(--amber); border: 0.5px solid #EF9F27; }
+.pill-red { background: var(--red-bg); color: var(--red); border: 0.5px solid #F09595; }
+.pill-blue { background: var(--blue-bg); color: var(--blue); border: 0.5px solid #85B7EB; }
+.pill-purple { background: var(--purple-bg); color: var(--purple); border: 0.5px solid #CECBF6; }
+.pill-gold { background: #FDF6E3; color: #8B6914; border: 0.5px solid #C9A84C; }
+
+/* ─── INFO BOX ─── */
+.info-box {
+  background: var(--brand-light);
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  font-size: 13px; line-height: 1.8; color: #0B5E4A;
+  margin-bottom: 20px;
+}
+.info-box strong { font-weight: 700; }
+
+/* ─── REQUIREMENTS TABLE ─── */
+.req-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+.req-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.req-card-title { font-size: 12px; font-weight: 600; color: var(--brand); margin-bottom: 8px; display: flex; align-items: center; gap: 5px; }
+.req-list { list-style: none; }
+.req-list li { font-size: 12px; color: var(--text-secondary); padding: 3px 0; display: flex; gap: 6px; }
+.req-list li::before { content: '•'; color: var(--brand-mid); flex-shrink: 0; }
+
+/* ─── FOOTER ─── */
+.doc-footer {
+  margin-top: 60px;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-brand { font-size: 12px; font-weight: 600; color: var(--brand); }
+.footer-sub { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+.footer-refs { font-size: 10px; color: var(--text-secondary); }
+.footer-refs span { background: var(--purple-bg); color: var(--purple); padding: 1px 7px; border-radius: 4px; font-weight: 600; margin: 2px; display: inline-block; }
+
+/* ─── PRINT ─── */
+@media print {
+  .nav-wrap, .cover { display: none; }
+  .section { display: block !important; margin-bottom: 32px; }
+  .page-wrap { padding: 0; }
+}
+
+@media (max-width: 640px) {
+  .g2, .g3, .g4, .req-grid { grid-template-columns: 1fr; }
+  .cover-title { font-size: 26px; }
+  .page-wrap { padding: 20px 16px 60px; }
+  .nav-tabs { gap: 0; }
+  .nav-tab { padding: 12px 10px; font-size: 11px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ COVER ═══════════ -->
+<div class="cover" id="cover">
+  <div class="cover-pattern"></div>
+  <div class="cover-inner">
+    <div class="cover-logo-ring">
+      <svg viewBox="0 0 24 24"><path d="M12 2a9 9 0 1 0 9 9"/><path d="M12 7v5l3 3"/><path d="M17 2v5h5"/></svg>
+    </div>
+    <div class="cover-hospital">مستشفى الكفيل التخصصي</div>
+    <div class="cover-hospital-en">Al-Kafeel Super Speciality Hospital — Karbala</div>
+    <div class="cover-divider"></div>
+    <div class="cover-badge">
+      <span>✦</span> وفق معايير الاعتمادية الدولية AACI <span>✦</span>
+    </div>
+    <div class="cover-title">الخطة التطويرية الشاملة<br>لخدمات الرعاية الغذائية</div>
+    <div class="cover-subtitle">Comprehensive Development Plan for Clinical Nutrition Services</div>
+    <div class="cover-mission">
+      تهدف هذه الخطة إلى إرساء نظام متكامل وفعّال للرعاية الغذائية داخل المستشفى، قائم على التقييم المبكر،
+      والتدخل التغذوي المناسب، والمتابعة المستمرة، بما يسهم في تحسين الحالة الصحية للمرضى،
+      تقليل المضاعفات المرتبطة بسوء التغذية، ورفع كفاءة الأداء المؤسسي في مجال التغذية العلاجية.
+    </div>
+    <div class="cover-meta">
+      <div class="cover-meta-item"><div class="label">المدة الزمنية</div><div class="value">3 — 6 أشهر</div></div>
+      <div class="cover-sep"></div>
+      <div class="cover-meta-item"><div class="label">الجهة المُعِدّة</div><div class="value">شعبة التغذية</div></div>
+      <div class="cover-sep"></div>
+      <div class="cover-meta-item"><div class="label">إعداد</div><div class="value">مجتبى صباح عبد الحسن</div></div>
+      <div class="cover-sep"></div>
+      <div class="cover-meta-item"><div class="label">التاريخ</div><div class="value">19 / 3 / 2026</div></div>
+    </div>
+    <div style="margin-top:36px">
+      <button onclick="document.getElementById('sec-intro').scrollIntoView({behavior:'smooth'})" style="background:var(--brand-mid);color:#fff;border:none;padding:12px 28px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">
+        استعراض الخطة ←
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ NAV ═══════════ -->
+<div class="nav-wrap" id="mainNav">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <div class="nav-brand-dot"></div>
+      <div class="nav-brand-text">مستشفى الكفيل — خطة التغذية 2026</div>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showSection('intro')">المقدمة</button>
+      <button class="nav-tab" onclick="showSection('gap')">تحليل الفجوات</button>
+      <button class="nav-tab" onclick="showSection('pathway')">مخطط الرعاية</button>
+      <button class="nav-tab" onclick="showSection('phases')">مراحل التنفيذ</button>
+      <button class="nav-tab" onclick="showSection('kpis')">مؤشرات الأداء</button>
+      <button class="nav-tab" onclick="showSection('compliance')">قائمة المطابقة</button>
+      <button class="nav-tab" onclick="showSection('timeline')">الجدول الزمني</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ CONTENT ═══════════ -->
+<div class="page-wrap" id="sec-intro">
+
+<!-- ══ SECTION 1: INTRO ══ -->
+<div class="section active" id="section-intro">
+  <div class="sec-header">
+    <div class="sec-header-l">
+      <div class="sec-header-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+      <div>
+        <div class="sec-header-title">المقدمة والرؤية الاستراتيجية</div>
+        <div class="sec-header-sub">Introduction & Strategic Vision</div>
+      </div>
+    </div>
+    <div class="sec-header-badge">AACI Standard 27</div>
+  </div>
+  <div class="intro-block">
+    <p class="intro-text">
+      نظراً للأهمية المتزايدة للرعاية الغذائية باعتبارها جزءاً أساسياً ومتكاملاً من المنظومة العلاجية داخل المستشفى، ولما لها من تأثير مباشر على تحسين نتائج المرضى والارتقاء بجودة الخدمات الصحية المقدمة، تُطرح هذه الخطة العمل التطويرية المقترحة لتطوير خدمات الرعاية الغذائية خلال الفترة القادمة <strong>(3–6 أشهر)</strong>، وفق منهجية علمية منظمة تركز على تحسين جميع مراحل الرعاية الغذائية داخل المستشفى، بدءاً من التقييم المبكر وانتهاءً بمتابعة الحالة الغذائية للمريض.
+      <br><br>
+      تنطلق هذه الخطة من التزام <strong>مستشفى الكفيل التخصصي</strong> بتطبيق أفضل الممارسات العالمية والسعي لتحقيق متطلبات الاعتمادية الدولية <strong>(AACI)</strong>، لاسيما ما يتعلق بمعايير خدمات التغذية — <strong>المعيار 27: Food and Dietetic Services</strong>.
+      <br><br>
+      <strong>وتهدف هذه الخطة إلى إرساء نظام متكامل وفعّال للرعاية الغذائية داخل المستشفى</strong>، قائم على التقييم المبكر، والتدخل التغذوي المناسب، والمتابعة المستمرة، بما يسهم في تحسين الحالة الصحية للمرضى، تقليل المضاعفات المرتبطة بسوء التغذية، ورفع كفاءة الأداء المؤسسي في مجال التغذية العلاجية.
+    </p>
+  </div>
+
+  <div class="slabel">
+    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    المحاور الاستراتيجية للخطة
+  </div>
+
+  <div class="g3">
+    <div class="kpi-card green">
+      <div class="kpi-label">المحور الأول</div>
+      <div style="font-size:16px;font-weight:700;color:var(--brand);margin:6px 0">الفحص والتقييم المبكر</div>
+      <div style="font-size:12px;color:var(--text-secondary);line-height:1.6">تطبيق NRS-2002 لجميع المرضى خلال 24 ساعة من الدخول</div>
+      <div style="margin-top:10px"><span class="pill pill-green">AACI 27.1</span></div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="kpi-label">المحور الثاني</div>
+      <div style="font-size:16px;font-weight:700;color:var(--amber);margin:6px 0">التدخل التغذوي المناسب</div>
+      <div style="font-size:12px;color:var(--text-secondary);line-height:1.6">إعداد الخطط الغذائية وفق دليل الأنظمة المعتمد والمعايير الدولية</div>
+      <div style="margin-top:10px"><span class="pill pill-amber">AACI 27.2</span></div>
+    </div>
+    <div class="kpi-card blue">
+      <div class="kpi-label">المحور الثالث</div>
+      <div style="font-size:16px;font-weight:700;color:var(--blue);margin:6px 0">المتابعة والتقييم المستمر</div>
+      <div style="font-size:12px;color:var(--text-secondary);line-height:1.6">توحيد Food Intake Chart وربطه بإعادة التقييم الدوري</div>
+      <div style="margin-top:10px"><span class="pill pill-blue">AACI 27.3</span></div>
+    </div>
+  </div>
+
+  <div class="slabel">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    النتائج المستهدفة نهاية الشهر السادس
+  </div>
+
+  <div class="g4">
+    <div class="kpi-card green">
+      <div class="kpi-label">فحص غذائي عند الدخول</div>
+      <div class="kpi-current"><span>0%</span> → </div>
+      <div class="kpi-targets"><div class="kpi-t t6"><span class="tl">هدف 6 أشهر</span><span class="tv">≥ 95%</span></div></div>
+    </div>
+    <div class="kpi-card red">
+      <div class="kpi-label">أخطاء النظام الغذائي / شهر</div>
+      <div class="kpi-current"><span>15</span> خطأ</div>
+      <div class="kpi-targets"><div class="kpi-t t6"><span class="tl">هدف 6 أشهر</span><span class="tv">&lt; 3</span></div></div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="kpi-label">توثيق استهلاك الطعام</div>
+      <div class="kpi-current"><span>0%</span></div>
+      <div class="kpi-targets"><div class="kpi-t t6"><span class="tl">هدف 6 أشهر</span><span class="tv">≥ 95%</span></div></div>
+    </div>
+    <div class="kpi-card blue">
+      <div class="kpi-label">رضا المرضى عن الوجبات</div>
+      <div class="kpi-current"><span>~60%</span></div>
+      <div class="kpi-targets"><div class="kpi-t t6"><span class="tl">هدف 6 أشهر</span><span class="tv">≥ 85%</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECTION 2: GAP ANALYSIS ══ -->
+<div class="section" id="section-gap">
+  <div class="sec-header">
+    <div class="sec-header-l">
+      <div class="sec-header-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <div>
+        <div class="sec-header-title">تحليل الفجوات — Gap Analysis</div>
+        <div class="sec-header-sub">الوضع الراهن مقابل متطلبات AACI</div>
+      </div>
+    </div>
+    <div class="sec-header-badge">AACI Standard 27</div>
+  </div>
+  <div class="card card-first">
+    <div class="card-body">
+      <div class="info-box">
+        يوضح هذا الجدول الفجوات الحالية في كل محور رئيسي من محاور خدمات التغذية مقارنةً بالمتطلبات الصريحة لمعيار AACI — يُستخدم كأساس لتحديد الأولويات وبناء خطة العمل.
+      </div>
+      <div style="overflow-x:auto">
+        <table class="gap-table">
+          <thead><tr>
+            <td>المحور</td><td>الوضع الراهن</td><td>الفجوة</td><td>معيار AACI</td><td>الأولوية</td>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td>الفحص الغذائي عند الدخول</td>
+              <td>تطبيق غير منظم — لا توجد آلية واضحة للفحص الغذائي عند الدخول</td>
+              <td>جميع المرضى لا يُفحصون غذائياً عند الدخول</td>
+              <td><span class="pill pill-gold">27.1</span> ضمان تلبية الاحتياجات الغذائية</td>
+              <td><span class="gap-tag tag-high">عالية جداً</span></td>
+            </tr>
+            <tr>
+              <td>أخطاء وصف النظام الغذائي</td>
+              <td>15 خطأ متوسط شهرياً</td>
+              <td>لا يزال أعلى من الحد المقبول</td>
+              <td><span class="pill pill-gold">27.2(c)</span> سياسات موثقة لأوامر التغذية</td>
+              <td><span class="gap-tag tag-high">عالية جداً</span></td>
+            </tr>
+            <tr>
+              <td>دليل الأنظمة الغذائية العلاجية</td>
+              <td>غير موجود رسمياً — يعتمد على المعرفة الشخصية</td>
+              <td>غياب المرجعية الموحدة يُعرّض المريض لتباين في الرعاية</td>
+              <td><span class="pill pill-gold">27.3(4)</span> دليل علاجي معتمد يُراجع سنوياً</td>
+              <td><span class="gap-tag tag-high">عالية جداً</span></td>
+            </tr>
+            <tr>
+              <td>متابعة استهلاك الطعام</td>
+              <td>Food Intake Chart غير موحّد وغير منتظم</td>
+              <td>لا توجد بيانات موثَّقة لتقييم كفاءة التغذية الفعلية</td>
+              <td><span class="pill pill-gold">27.2</span> نظام موثق لمتابعة العمليات الغذائية</td>
+              <td><span class="gap-tag tag-high">عالية</span></td>
+            </tr>
+            <tr>
+              <td>تقديم الوجبات ودرجة حرارتها</td>
+              <td>عربات توزيع عادية — وصول الطعام بارد</td>
+              <td>يؤثر سلباً على قبول المريض للطعام وكفايته الغذائية</td>
+              <td><span class="pill pill-gold">27.2(b,c)</span> آلية تقديم الوجبات ضمن سياسات مكتوبة</td>
+              <td><span class="gap-tag tag-mid">متوسطة</span></td>
+            </tr>
+            <tr>
+              <td>متابعة الحالة الصحية للجانب الغذائي</td>
+              <td>لا توجد قياسات Anthropometry توضح الحالة الصحية</td>
+              <td>لا توجد بيانات موثَّقة لتقييم نتائج التغذية الفعلية</td>
+              <td><span class="pill pill-gold">27.2</span> نظام موثق لمتابعة العمليات</td>
+              <td><span class="gap-tag tag-high">عالية</span></td>
+            </tr>
+            <tr>
+              <td>إعداد وتحضير الوجبات</td>
+              <td>الاعتماد على خلطات غذائية غير قياسية في التغذية الأنبوبية</td>
+              <td>يؤثر بشكل مباشر على توفير احتياج المريض الغذائي</td>
+              <td><span class="pill pill-gold">27.3.1</span> ضمان الاحتياج الغذائي الدقيق للمريض</td>
+              <td><span class="gap-tag tag-high">عالية جداً</span></td>
+            </tr>
+            <tr>
+              <td>مراعاة الاحتياجات الثقافية والدينية</td>
+              <td>لا توجد سياسة رسمية للبدائل الغذائية</td>
+              <td>لا يُقدَّم بديل غذائي متكافئ لمن يرفض الوجبة</td>
+              <td><span class="pill pill-gold">27.3(1)</span> تقديم بديل مكافئ لمن يرفض الوجبة</td>
+              <td><span class="gap-tag tag-mid">متوسطة</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECTION 3: CARE PATHWAY ══ -->
+<div class="section" id="section-pathway">
+  <div class="sec-header">
+    <div class="sec-header-l">
+      <div class="sec-header-icon"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+      <div>
+        <div class="sec-header-title">مخطط مسار الرعاية التغذوية المتكامل</div>
+        <div class="sec-header-sub">Integrated Clinical Nutrition Care Pathway — NCP</div>
+      </div>
+    </div>
+    <div class="sec-header-badge">ESPEN 2023</div>
+  </div>
+  <div class="intro-block">
+    <p class="intro-text">
+      المسار المتكامل لرعاية التغذية السريرية — مبني على <strong>Nutrition Care Process (NCP)</strong> وفق إرشادات ESPEN 2023. يغطي جميع الفئات: البالغين، الأطفال، الحوامل، والمرضعات. انقر على أي مرحلة لعرض التفاصيل.
+    </p>
+  </div>
+
+  <div class="card" style="border-radius: var(--radius); border-top: none; border-radius: 0 0 var(--radius) var(--radius);">
+    <div class="card-body">
+      <div id="pathwaySteps"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECTION 4: PHASES ══ -->
+<div class="section" id="section-phases">
+  <div class="sec-header">
+    <div class="sec-header-l">
+      <div class="sec-header-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+      <div>
+        <div class="sec-header-title">مراحل التنفيذ التفصيلية</div>
+        <div class="sec-header-sub">Implementation Phases — 3 Months & 6 Months</div>
+      </div>
+    </div>
+    <div class="sec-header-badge">AACI 27.1 → 27.3</div>
+  </div>
+
+  <div style="margin-top:16px">
+    <!-- Phase 1 -->
+    <div style="margin-bottom:20px">
+      <div class="phase-header">
+        <div class="phase-num">1</div>
+        <div>
+          <div class="phase-title">المرحلة الأولى — الأشهر الثلاثة الأولى</div>
+          <div class="phase-sub">البنية التحتية والأنظمة الأساسية</div>
+        </div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-item">
+          <div class="phase-item-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg></div>
+          <div style="flex:1">
+            <div class="phase-item-title">نظام الفحص والتقييم الغذائي عند الدخول <span class="phase-item-aaci">AACI 27.1</span></div>
+            <div style="font-size:11px;color:var(--text-secondary)">يساعد التقييم المبكر في الكشف عن المرضى المعرضين لخطر الاختلال الغذائي وتقليل مدة الإقامة</div>
+            <ul class="phase-steps">
+              <li>تطبيق أداة الفحص NRS-2002 لجميع المرضى المنومين خلال 24 ساعة من الدخول كحد أقصى</li>
+              <li>تحديد المرضى الذين حصلوا على نتيجة ≥ 3 وإحالتهم خلال 24 ساعة إلى أخصائي التغذية</li>
+              <li>تدريب الكادر التمريضي على استخدام أداة الفحص وتوثيق النتائج في الملف الطبي</li>
+              <li>ربط نتائج الفحص بالسجل الطبي الإلكتروني وتفعيل نظام تنبيه تلقائي للحالات الحرجة</li>
+            </ul>
+          </div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-item-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+          <div style="flex:1">
+            <div class="phase-item-title">إعداد دليل الأنظمة الغذائية العلاجية <span class="phase-item-aaci">AACI 27.3(4)</span></div>
+            <ul class="phase-steps">
+              <li>إعداد دليل شامل يشمل: الغذاء الاعتيادي، اللين، السائل الصافي، السكري، الكلوي، حمية الحساسية، وغيرها</li>
+              <li>تضمين الدليل: دواعي الاستخدام، المميزات، الأهداف الغذائية، والكميات الموصى بها لكل نظام</li>
+              <li>اعتماد الدليل رسمياً من الإدارة الطبية وأخصائي التغذية قبل نهاية الشهر الثالث</li>
+              <li>توزيع نسخ مطبوعة وإلكترونية على جميع الأقسام والكوادر المعنية</li>
+            </ul>
+          </div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-item-icon"><svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+          <div style="flex:1">
+            <div class="phase-item-title">إصلاح نظام أوامر النظام الغذائي وتقليل الأخطاء <span class="phase-item-aaci">AACI 27.2(c)</span></div>
+            <ul class="phase-steps">
+              <li>تطبيق آلية مراجعة ثنائية (Double Check) بين الطبيب وأخصائي التغذية لضمان دقة الأوامر</li>
+              <li>بناء نظام تسجيل وتتبع أخطاء النظام الغذائي مع تحليل الأسباب الجذرية شهرياً</li>
+              <li>هدف قابل للقياس: تقليل الأخطاء من 15/شهر إلى أقل من 8/شهر خلال 3 أشهر</li>
+            </ul>
+          </div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-item-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div style="flex:1">
+            <div class="phase-item-title">توحيد متابعة استهلاك الطعام <span class="phase-item-aaci">AACI 27.2</span></div>
+            <ul class="phase-steps">
+              <li>اعتماد نموذج Food Intake Chart موحَّد في جميع أقسام المستشفى كوثيقة رسمية</li>
+              <li>التدخل الفوري لأي مريض يستهلك أقل من 50% من وجباته لأكثر من وجبتين متتاليتين</li>
+              <li>ربط سجلات الاستهلاك بإعادة التقييم الغذائي وتعديل الخطة حسب الحاجة</li>
+              <li>إدراج توثيق استهلاك الطعام ضمن تقرير التمريض اليومي بصفة إلزامية</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div>
+      <div class="phase-header" style="background: #1A4A6B;">
+        <div class="phase-num">2</div>
+        <div>
+          <div class="phase-title">المرحلة الثانية — الأشهر الثلاثة الثانية (4–6)</div>
+          <div class="phase-sub">التطوير والتحسين والتحول الرقمي</div>
+        </div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-item">
+          <div class="phase-item-icon" style="background:var(--blue-bg);border-color:#85B7EB"><svg viewBox="0 0 24 24" style="stroke:var(--blue)"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+          <div style="flex:1">
+            <div class="phase-item-title">الانتقال للفورمولات التجارية <span class="phase-item-aaci" style="background:var(--blue-bg);color:var(--blue)">AACI 27.2(a,d)</span></div>
+            <ul class="phase-steps">
+              <li>إعداد بروتوكول اختيار الفورمولا المناسبة (Peptamen, Compleat) لكل حالة: سرطان، حروق، ICU، عسر البلع</li>
+              <li>وضع معادلات حساب الاحتياجات وفق Harris-Benedict / Mifflin-St Jeor</li>
+              <li>تطوير قوائم وجبات متنوعة تراعي التفضيلات الثقافية والدينية</li>
+              <li>توفير البدائل الغذائية المكافئة لمن يرفض الوجبة الأصلية وفق AACI 27.3</li>
+            </ul>
+          </div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-item-icon" style="background:var(--amber-bg);border-color:#EF9F27"><svg viewBox="0 0 24 24" style="stroke:var(--amber)"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+          <div style="flex:1">
+            <div class="phase-item-title">اقتناء العربات الحرارية وتطوير نظام التوزيع <span class="phase-item-aaci" style="background:var(--amber-bg);color:var(--amber)">AACI 27.2(b,c)</span></div>
+            <ul class="phase-steps">
+              <li>اقتناء عربات حرارية معتمدة لجميع الأقسام والطوابق</li>
+              <li>تحسين التقديم البصري للوجبات وتدريب الموظفين على تنسيق الطبق</li>
+              <li>ضمان وصول الطعام بدرجة حرارة مناسبة لكل المرضى</li>
+            </ul>
+          </div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-item-icon" style="background:var(--purple-bg);border-color:#CECBF6"><svg viewBox="0 0 24 24" style="stroke:var(--purple)"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+          <div style="flex:1">
+            <div class="phase-item-title">التحول الرقمي وبناء النظام الإلكتروني <span class="phase-item-aaci" style="background:var(--purple-bg);color:var(--purple)">AACI 27.2(e)</span></div>
+            <ul class="phase-steps">
+              <li>تطوير وحدة تغذية إلكترونية مدمجة ضمن السجل الطبي الإلكتروني (EMR)</li>
+              <li>إنشاء قسم خاص للتغذية داخل موقع المستشفى لنشر المعلومات الغذائية وتثقيف المجتمع</li>
+              <li>ربط خدمات التغذية بنظام مكافحة العدوى وضمان الجودة</li>
+            </ul>
+          </div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-item-icon" style="background:#EAF3DE;border-color:#97C459"><svg viewBox="0 0 24 24" style="stroke:#3B6D11"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div style="flex:1">
+            <div class="phase-item-title">تحسين رضا المرضى والتدريب المهني <span class="phase-item-aaci" style="background:#EAF3DE;color:#27500A">AACI 4.6</span></div>
+            <ul class="phase-steps">
+              <li>استبيان رضا المرضى شهرياً مع تحليل النتائج وبناء خطط تحسين مستمرة</li>
+              <li>هدف: رفع نسبة التقييم (ممتاز/جيد) إلى ≥ 85% بنهاية الشهر السادس</li>
+              <li>آلية سريعة لمعالجة شكاوى المرضى المتعلقة بالوجبات خلال 24 ساعة</li>
+              <li>دورات تدريبية للتمريض والأطباء وموظفي الطعام</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECTION 5: KPIs ══ -->
+<div class="section" id="section-kpis">
+  <div class="sec-header">
+    <div class="sec-header-l">
+      <div class="sec-header-icon"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+      <div>
+        <div class="sec-header-title">مؤشرات الأداء الرئيسية</div>
+        <div class="sec-header-sub">KPIs — Key Performance Indicators وفق معايير AACI</div>
+      </div>
+    </div>
+    <div class="sec-header-badge">AACI 4.5 + 4.6</div>
+  </div>
+  <div class="card card-first">
+    <div class="card-body">
+      <div class="info-box">
+        يوضح الجدول التالي مؤشرات الأداء القابلة للقياس المرتبطة بمعايير AACI، مع القيم الحالية والأهداف الزمنية المحددة.
+      </div>
+      <div style="overflow-x:auto">
+        <table class="gap-table">
+          <thead><tr>
+            <td>#</td><td>مؤشر الأداء (KPI)</td><td>القيمة الحالية</td><td>هدف 3 أشهر</td><td>هدف 6 أشهر</td><td>معيار AACI</td><td>المسؤول</td>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>نسبة الفحص الغذائي عند الدخول (NRS-2002)</td>
+              <td><span class="gap-tag tag-high">0%</span></td>
+              <td><span class="gap-tag tag-mid">≥ 80%</span></td>
+              <td><span class="gap-tag tag-done">≥ 95%</span></td>
+              <td><span class="pill pill-gold">27.1 + 4.6</span></td>
+              <td>الكادر التمريضي</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>نسبة أخطاء وصف النظام الغذائي / شهر</td>
+              <td><span class="gap-tag tag-high">15 خطأ</span></td>
+              <td><span class="gap-tag tag-mid">&lt; 8</span></td>
+              <td><span class="gap-tag tag-done">&lt; 3</span></td>
+              <td><span class="pill pill-gold">27.2(c)</span></td>
+              <td>الفريق الطبي</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>توافر دليل الأنظمة الغذائية المعتمد</td>
+              <td><span class="gap-tag tag-high">غير موجود</span></td>
+              <td><span class="gap-tag tag-mid">مسودة معتمدة</span></td>
+              <td><span class="gap-tag tag-done">معتمد ومنشور</span></td>
+              <td><span class="pill pill-gold">27.3(4)</span></td>
+              <td>أخصائي التغذية</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>نسبة توثيق استهلاك الطعام (Food Intake Chart)</td>
+              <td><span class="gap-tag tag-high">0%</span></td>
+              <td><span class="gap-tag tag-mid">≥ 75%</span></td>
+              <td><span class="gap-tag tag-done">≥ 95%</span></td>
+              <td><span class="pill pill-gold">27.2(d)</span></td>
+              <td>الكادر التمريضي</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>رضا المرضى عن جودة الوجبات (ممتاز/جيد)</td>
+              <td><span class="gap-tag tag-mid">~60%</span></td>
+              <td><span class="gap-tag tag-mid">≥ 70%</span></td>
+              <td><span class="gap-tag tag-done">≥ 85%</span></td>
+              <td><span class="pill pill-gold">4.6 + 27.3</span></td>
+              <td>الجودة</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>إعادة التقييم الغذائي الدوري للمرضى</td>
+              <td><span class="gap-tag tag-high">غير منتظم</span></td>
+              <td><span class="gap-tag tag-mid">≥ 70%</span></td>
+              <td><span class="gap-tag tag-done">≥ 90%</span></td>
+              <td><span class="pill pill-gold">27.1 + 4.5</span></td>
+              <td>أخصائي التغذية</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECTION 6: COMPLIANCE ══ -->
+<div class="section" id="section-compliance">
+  <div class="sec-header">
+    <div class="sec-header-l">
+      <div class="sec-header-icon"><svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+      <div>
+        <div class="sec-header-title">قائمة المطابقة مع متطلبات AACI</div>
+        <div class="sec-header-sub">Compliance Checklist — AACI Standard 27</div>
+      </div>
+    </div>
+    <div class="sec-header-badge">Self-Assessment Tool</div>
+  </div>
+  <div class="card card-first">
+    <div class="card-body">
+      <div class="info-box">
+        تُستخدم هذه القائمة كأداة تقييم ذاتي دورية لقياس مدى الامتثال لكل متطلب من متطلبات معيار الغذاء والتغذية في AACI. انقر على أي بند لتحديث حالته.
+      </div>
+      <div id="complianceProgress" style="margin-bottom:16px">
+        <div class="progress-track"><div class="progress-fill" id="compFill" style="width:0%"></div></div>
+        <div class="progress-label"><span>نسبة الامتثال الكلية</span><span id="compPct">0%</span></div>
+      </div>
+      <ul class="checklist" id="complianceList"></ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECTION 7: TIMELINE ══ -->
+<div class="section" id="section-timeline">
+  <div class="sec-header">
+    <div class="sec-header-l">
+      <div class="sec-header-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+      <div>
+        <div class="sec-header-title">الجدول الزمني التنفيذي التفصيلي</div>
+        <div class="sec-header-sub">Detailed Implementation Timeline — 6 Months</div>
+      </div>
+    </div>
+    <div class="sec-header-badge">6 أشهر</div>
+  </div>
+  <div class="card card-first">
+    <div class="card-body">
+      <div class="gantt-wrap">
+        <table class="gantt">
+          <thead>
+            <tr>
+              <td>النشاط / الإجراء</td>
+              <td>ش1</td><td>ش2</td><td>ش3</td><td>ش4</td><td>ش5</td><td>ش6</td>
+              <td>المسؤول</td><td>معيار AACI</td>
+            </tr>
+          </thead>
+          <tbody id="ganttBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="doc-footer">
+  <div>
+    <div class="footer-brand">شعبة التغذية — مستشفى الكفيل التخصصي — كربلاء المقدسة</div>
+    <div class="footer-sub">إعداد: مجتبى صباح عبد الحسن | 19 / 3 / 2026</div>
+  </div>
+  <div>
+    <div class="footer-refs">
+      المراجع العلمية:
+      <span>AACI V6.0 Dec 2022</span>
+      <span>ESPEN 2023</span>
+      <span>ASPEN 2022</span>
+      <span>IOM / WHO</span>
+    </div>
+  </div>
+</div>
+
+</div><!-- end page-wrap -->
+
+<script>
+// ─── SECTION NAVIGATION ───
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('section-' + id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: document.getElementById('mainNav').offsetTop - 10, behavior: 'smooth' });
+}
+
+// ─── PATHWAY DATA ───
+const pathwayData = [
+  { num: 1, title: 'الدخول والفحص الغذائي', badge: 'ESPEN 2023', sub: 'Admission & Nutrition Screening — خلال ≤ 24 ساعة',
+    detail: {
+      adult: { tool: 'NRS-2002', items: ['الفحص خلال 24 ساعة من الدخول','Score < 3 → متابعة روتينية','Score ≥ 3 → إحالة خلال 24–48 ساعة'] },
+      child: { tool: 'STRONGkids', items: ['تطبق على جميع الأطفال المنومين','Score 0–1 → خطر منخفض','Score 2–3 → متوسط','Score 4–5 → مرتفع'] },
+      maternal: { tool: 'BMI + Hb + GDM', items: ['BMI قبل الحمل','معدل زيادة الوزن (IOM)','مستوى الهيموغلوبين Hb'] },
+      lactation: { tool: 'تقييم Intake', items: ['تقييم كفاية السعرات والسوائل','مراقبة فقدان الوزن','كفاية إنتاج الحليب'] }
+    }
+  },
+  { num: 2, title: 'الإحالة إلى أخصائي التغذية', badge: 'NCP', sub: 'Referral to Clinical Dietitian',
+    detail: {
+      adult: { tool: 'نتيجة NRS-2002 ≥ 3', items: ['توثيق الإحالة في الملف الطبي','تحديد مستوى الخطورة','Intake < 50% → إحالة فورية'] },
+      child: { tool: 'STRONGkids ≥ 2', items: ['إحالة خلال 48 ساعة (متوسط)','إحالة خلال 24 ساعة (مرتفع)','تقييم Z-score عند الإحالة'] },
+      maternal: { tool: 'أي خطر محدد', items: ['BMI منخفض → إحالة فورية','GDM محتمل → إحالة خلال 24 ساعة','Hb < 11 → إحالة خلال 48 ساعة'] },
+      lactation: { tool: 'نقص الإنتاج', items: ['Intake غير كافٍ → إحالة فورية','فقدان وزن مفرط → إحالة عاجلة'] }
+    }
+  },
+  { num: 3, title: 'التقييم الغذائي الشامل', badge: 'ABCD + Functional', sub: 'Comprehensive Nutrition Assessment — NCP',
+    detail: {
+      adult: { tool: 'NRS-2002 + ABCD', items: ['A: BMI، Weight history','B: Albumin, Hb, CRP, Glucose','C: التشخيص، GI symptoms، Edema','D: 24-hour recall، Food Intake Chart'] },
+      child: { tool: 'Z-scores + ABCD', items: ['A: Weight/Height/Age Z-scores، محيط الرأس','B: Hb، Zinc، Vitamin D، CRP','C: تحمل التغذية، الأعراض الهضمية','D: Dietary intake الأم'] },
+      maternal: { tool: 'IOM + WHO', items: ['A: Pre-pregnancy BMI، GWG','B: Hb/Ferritin، Glucose، Folate، D3','C: GDM status، Edema','D: نمط الأكل الحالي'] },
+      lactation: { tool: 'تقييم شامل', items: ['A: BMI، فقدان الوزن بعد الولادة','B: Hb، Calcium، D3، Iodine','C: حالة الرضاعة','D: 24-hour recall، كمية السوائل'] }
+    }
+  },
+  { num: 4, title: 'التشخيص الغذائي', badge: 'PES Statement', sub: 'Nutrition Diagnosis — AND-NCP 2022',
+    detail: {
+      adult: { tool: 'PES Statement', items: ['Inadequate energy intake (Intake < 75%)','Suboptimal protein intake','Altered GI function'] },
+      child: { tool: 'PES Statement', items: ['Growth faltering (تراجع Z-score)','Inadequate oral intake (related to illness)','Malnutrition — illness-related (ASPEN)'] },
+      maternal: { tool: 'PES Statement', items: ['Increased nutrient needs (Folate, Fe, D3)','GDM-related carbohydrate disorder','Iron deficiency anemia'] },
+      lactation: { tool: 'PES Statement', items: ['Inadequate energy intake','Suboptimal fluid intake','Micronutrient depletion (Ca, D3, Iodine)'] }
+    }
+  },
+  { num: 5, title: 'حساب الاحتياجات الغذائية', badge: 'ESPEN 2023', sub: 'Nutrition Requirements — Evidence-Based',
+    detail: {
+      adult: { tool: 'ESPEN 2023 · ASPEN 2022', items: ['طاقة مستقر: 25–30 kcal/kg/day','طاقة حرج (طور حاد): 20–25 kcal/kg/day','بروتين مستقر: 1.0–1.5 g/kg/day','بروتين حرج: 1.3–2.0 g/kg/day'] },
+      child: { tool: 'WHO + ASPEN Pediatric', items: ['طاقة < 1 سنة: 80–120 kcal/kg/day','طاقة 1–10 سنة: 70–90 kcal/kg/day','بروتين رضيع: 1.8–3.0 g/kg/day','بروتين 1–10: 1.5–2.5 g/kg/day'] },
+      maternal: { tool: 'IOM / WHO', items: ['طاقة إضافية T2: +340 kcal/day','طاقة إضافية T3: +452 kcal/day','بروتين إضافي: +25 g/day','حمض فوليك: 400–600 µg/day','حديد: 27 mg/day'] },
+      lactation: { tool: 'IOM / WHO', items: ['طاقة إضافية: +500 kcal/day','بروتين إضافي: +19–25 g/day','سوائل: ≥ 3.1–3.8 L/day','Calcium: 1000 mg/day'] }
+    }
+  },
+  { num: 6, title: 'الخطة الغذائية وتصعيد التغذية', badge: 'SMART Goals', sub: 'Nutrition Care Plan — Escalation Protocol',
+    detail: {
+      adult: { tool: 'Oral → ONS → EN → PN', items: ['Oral diet أولاً عند الإمكان','ONS عند عدم كفاية الغذاء الطبيعي','EN خلال 48 ساعة للحالات الحرجة','PN بعد 7 أيام من فشل EN (ESPEN)'] },
+      child: { tool: 'تدريجي حسب العمر', items: ['Breastfeeding + تعزيز غذائي','Formula مناسبة للعمر','High-calorie feeds عند الحاجة','Enteral Nutrition عند عدم إمكانية الفموي'] },
+      maternal: { tool: 'نظام GDM + مكملات', items: ['نظام GDM عند الحاجة','تعزيز مصادر الحديد والفولات','زيادة الوزن ضمن توصيات IOM','Hb ≥ 11 g/dL كهدف'] },
+      lactation: { tool: 'تعزيز الرضاعة', items: ['تعزيز الرضاعة الطبيعية','زيادة السعرات والسوائل','دعم كالسيوم وD3','إنتاج حليب ≥ 700 ml/day'] }
+    }
+  },
+  { num: 7, title: 'التنفيذ والمتابعة اليومية', badge: 'Food Intake Chart', sub: 'Implementation & Monitoring',
+    detail: {
+      adult: { tool: 'فريق متعدد التخصصات', items: ['أخصائي التغذية + التمريض + المطبخ','Food Intake Chart يومياً','Calorie Count للحالات الحرجة','متابعة يومية حرج، كل 2–3 أيام مستقر'] },
+      child: { tool: 'مشاركة الأم', items: ['وزن يومي (حرجة) / 3× أسبوعياً','Growth velocity كل أسبوعين','Z-score أسبوعياً','Dietary Intake بمشاركة الأم'] },
+      maternal: { tool: 'متابعة أسبوعية', items: ['زيادة الوزن الأسبوعية (IOM)','Hb وGlucose كل 4 أسابيع','Dietary Intake أسبوعياً','أعراض GDM'] },
+      lactation: { tool: 'متابعة إنتاج الحليب', items: ['وزن الرضيع كمقياس غير مباشر','Dietary Intake يومياً','وزن الأم أسبوعياً','Calcium / D3 شهرياً'] }
+    }
+  },
+  { num: 8, title: 'إعادة التقييم والتخريج والمتابعة', badge: 'Discharge Plan', sub: 'Reassessment, Discharge & Follow-up',
+    detail: {
+      adult: { tool: 'عند تغير الحالة', items: ['إعادة تقييم عند: تدهور، جراحة، ICU','خطة تخريج مكتوبة مع توصيات','مراجعة عيادة التغذية بعد 2–4 أسابيع','KPIs: Intake ≥ 75%، استقرار الوزن'] },
+      child: { tool: 'منحنيات WHO', items: ['مراجعة Z-score عند التخريج','خطة تغذية مكتوبة للأم','متابعة Growth velocity خارجياً','تعليم الأم مؤشرات النمو الطبيعي'] },
+      maternal: { tool: 'IOM Postpartum', items: ['خطة تغذية بعد الولادة','متابعة Hb والمكملات','مراجعة وزن ما بعد الحمل','إحالة لعيادة التغذية عند الحاجة'] },
+      lactation: { tool: 'دعم الرضاعة', items: ['جلسة دعم الرضاعة عند التخريج','خطة تغذية مكتوبة','متابعة إنتاج الحليب ونمو الرضيع','مراجعة دورية في عيادة الرضاعة'] }
+    }
+  }
+];
+
+function buildPathway() {
+  const container = document.getElementById('pathwaySteps');
+  pathwayData.forEach((step, idx) => {
+    const div = document.createElement('div');
+    div.className = 'pathway-step';
+    div.innerHTML = `
+      <div class="pathway-col">
+        <div class="pathway-ball">${step.num}</div>
+        ${idx < pathwayData.length - 1 ? '<div class="pathway-connector"></div>' : ''}
+      </div>
+      <div style="flex:1;padding-bottom:${idx < pathwayData.length-1?'0':'0'}">
+        <div class="pathway-card" id="pcard-${idx}" onclick="togglePathway(${idx})">
+          <div class="pathway-card-top">
+            <div class="pathway-card-title">${step.title}</div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <span class="pathway-card-badge">${step.badge}</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="pchev-${idx}" style="transition:transform .18s;flex-shrink:0"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+          <div class="pathway-card-sub">${step.sub}</div>
+          <div class="pathway-detail" id="pdetail-${idx}">
+            <div class="pop-tabs">
+              ${['adult','child','maternal','lactation'].map((p,i)=>
+                `<button class="pop-tab-btn${i===0?' active':''}" onclick="event.stopPropagation();switchPop(${idx},'${p}',this)">${['🧑‍⚕️ البالغين','👶 الأطفال','🤰 الحوامل','🍼 المرضعات'][i]}</button>`
+              ).join('')}
+            </div>
+            ${['adult','child','maternal','lactation'].map((p,i) => `
+              <div class="pop-content${i===0?' active':''}" id="pop-${idx}-${p}">
+                <div style="font-size:11px;font-weight:600;color:var(--brand);margin-bottom:6px">${step.detail[p].tool}</div>
+                <ul style="list-style:none;padding:0">${step.detail[p].items.map(it=>`
+                  <li style="font-size:12px;color:var(--text-secondary);padding:3px 0;display:flex;align-items:flex-start;gap:7px">
+                    <span style="color:var(--brand-mid);flex-shrink:0;margin-top:1px">•</span>${it}
+                  </li>`).join('')}
+                </ul>
+              </div>`).join('')}
+          </div>
+        </div>
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+function togglePathway(idx) {
+  const detail = document.getElementById('pdetail-' + idx);
+  const card = document.getElementById('pcard-' + idx);
+  const chev = document.getElementById('pchev-' + idx);
+  const isOpen = detail.classList.contains('open');
+  detail.classList.toggle('open', !isOpen);
+  card.classList.toggle('open', !isOpen);
+  chev.style.transform = isOpen ? '' : 'rotate(180deg)';
+}
+
+function switchPop(stepIdx, pop, btn) {
+  btn.closest('.pathway-detail').querySelectorAll('.pop-tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['adult','child','maternal','lactation'].forEach(p => {
+    const el = document.getElementById(`pop-${stepIdx}-${p}`);
+    if (el) el.classList.toggle('active', p === pop);
+  });
+}
+
+// ─── GANTT DATA ───
+const ganttData = [
+  { task: 'تفعيل نظام الفحص NRS-2002 لجميع المرضى عند الدخول', months: [1,1,1,1,1,1], resp: 'التمريض', aaci: '27.1' },
+  { task: 'تدريب التمريض على Food Intake Chart الموحَّد', months: [1,1,0,0,0,0], resp: 'شعبة التدريب', aaci: '27.2(d)' },
+  { task: 'إنشاء فريق التغذية السريرية الرسمي', months: [1,0,0,0,0,0], resp: 'إدارة المستشفى', aaci: '27.1' },
+  { task: 'إعداد مسودة دليل الأنظمة الغذائية العلاجية', months: [1,1,1,0,0,0], resp: 'أخصائي التغذية', aaci: '27.3(4)' },
+  { task: 'الانتقال للفورمولات التجارية (Commercial Enteral)', months: [0,1,1,1,0,0], resp: 'الصيدلية', aaci: '27.2(d)' },
+  { task: 'اعتماد دليل الأنظمة الغذائية ونشره رسمياً', months: [0,0,1,0,0,0], resp: 'إدارة المستشفى', aaci: '27.3(4)' },
+  { task: 'اقتناء وتشغيل العربات الحرارية', months: [0,0,0,1,1,0], resp: 'إدارة التغذية', aaci: '27.2(b,c)' },
+  { task: 'تطوير نظام إلكتروني لتوثيق التغذية (EMR)', months: [0,0,1,1,1,1], resp: 'تقنية المعلومات', aaci: '27.2(e)' },
+  { task: 'تحسين تقديم الوجبات وجمالياتها', months: [0,0,0,1,1,1], resp: 'مدير خدمات التغذية', aaci: '27.3(1)' },
+  { task: 'استبيان رضا المرضى الشهري وتحليل النتائج', months: [0,0,1,1,1,1], resp: 'الجودة', aaci: '4.6' },
+  { task: 'مراجعة KPIs ربع سنوياً ورفع تقرير الإدارة', months: [0,0,1,0,0,1], resp: 'أخصائي التغذية', aaci: '4.7' },
+];
+
+function buildGantt() {
+  const tbody = document.getElementById('ganttBody');
+  ganttData.forEach(row => {
+    const tr = document.createElement('tr');
+    let cells = `<td>${row.task}</td>`;
+    row.months.forEach(m => {
+      cells += `<td class="gantt-cell">${m ? `<div class="gantt-dot"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>` : '<div style="width:20px;height:8px;background:var(--border);border-radius:4px;margin:auto"></div>'}</td>`;
+    });
+    cells += `<td class="gantt-resp">${row.resp}</td><td class="gantt-aaci">${row.aaci}</td>`;
+    tr.innerHTML = cells;
+    tbody.appendChild(tr);
+  });
+}
+
+// ─── COMPLIANCE DATA ───
+const complianceItems = [
+  { id: '27.1', text: 'تعيين أخصائي تغذية مؤهل وتشكيل فريق سريري رسمي — Organized dietary services', status: 'progress' },
+  { id: '27.2(a)', text: 'إعداد وإصدار دليل الأنظمة الغذائية العلاجية المعتمد — Diet manual', status: 'pending' },
+  { id: '27.2(c)', text: 'تطوير نموذج موحَّد لأوامر التغذية مع نظام تتبع الأخطاء — Diet ordering system', status: 'pending' },
+  { id: '27.2(d)', text: 'بروتوكول موحَّد للتغذية الوريدية والأنبوبية والمكملات — Non-routine accommodations', status: 'partial' },
+  { id: '27.2(e)', text: 'ربط خدمات التغذية بنظام مكافحة العدوى وضمان الجودة — Integration', status: 'pending' },
+  { id: '27.2(f,g)', text: 'إصدار دليل النظافة الشخصية لموظفي الطعام وتطهير المطبخ — Hygiene', status: 'pending' },
+  { id: '27.3(1)', text: 'تطوير قوائم وجبات تلبي الاحتياجات العلاجية والثقافية — Menus', status: 'partial' },
+  { id: '27.3 Note1', text: 'سياسة مكتوبة للبدائل الغذائية لرافضي الوجبة — Nutritional substitutes', status: 'pending' },
+  { id: '27.3(3)', text: 'بروتوكول رسمي للتحويل لأخصائي التغذية مع توثيق الأوامر — Dietitian consult', status: 'partial' },
+  { id: '27.3(4)', text: 'نظام مراجعة سنوية رسمية للدليل الغذائي مع توثيق التحديثات — Annual review', status: 'pending' },
+  { id: '4.5', text: 'تحديد KPIs قابلة للقياس وربطها بجدول زمني مع مسؤوليات واضحة — Quality objectives', status: 'progress' },
+  { id: '4.6', text: 'تفعيل نظام رصد شهري لمؤشرات جودة التغذية مع تقارير دورية — Monitoring & Analysis', status: 'pending' },
+];
+
+const statusLabel = { pending: 'غير منجز', partial: 'جزئي', progress: 'قيد التنفيذ', done: 'مكتمل' };
+const statusTag = { pending: 'tag-pending', partial: 'tag-partial', progress: 'tag-progress', done: 'tag-done' };
+let compState = {};
+
+function buildCompliance() {
+  const list = document.getElementById('complianceList');
+  complianceItems.forEach((item, i) => {
+    compState[i] = item.status === 'done';
+    const li = document.createElement('li');
+    li.id = 'ci-' + i;
+    li.onclick = () => toggleComp(i);
+    li.innerHTML = `
+      <div class="check-box" id="cb-${i}">
+        <svg class="check-icon" id="ck-${i}" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div style="flex:1;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span style="font-weight:700;color:var(--brand);font-size:11px;min-width:70px">${item.id}</span>
+        <span style="flex:1">${item.text}</span>
+        <span class="gap-tag ${statusTag[item.status]}" id="cs-${i}">${statusLabel[item.status]}</span>
+      </div>`;
+    if (compState[i]) { li.classList.add('checked'); }
+    list.appendChild(li);
+  });
+  updateCompProgress();
+}
+
+function toggleComp(i) {
+  compState[i] = !compState[i];
+  const li = document.getElementById('ci-' + i);
+  const cs = document.getElementById('cs-' + i);
+  li.classList.toggle('checked', compState[i]);
+  if (compState[i]) { cs.textContent = 'مكتمل'; cs.className = 'gap-tag tag-done'; }
+  else { cs.textContent = statusLabel[complianceItems[i].status]; cs.className = 'gap-tag ' + statusTag[complianceItems[i].status]; }
+  updateCompProgress();
+}
+
+function updateCompProgress() {
+  const done = Object.values(compState).filter(Boolean).length;
+  const pct = Math.round((done / complianceItems.length) * 100);
+  document.getElementById('compFill').style.width = pct + '%';
+  document.getElementById('compPct').textContent = `${done} / ${complianceItems.length} (${pct}%)`;
+}
+
+// ─── INIT ───
+buildPathway();
+buildGantt();
+buildCompliance();
+</script>
+</body>
+</html>
